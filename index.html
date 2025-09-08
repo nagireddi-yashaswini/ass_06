@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍕 AuraBite – Your Aesthetic Pizza Hub</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top left, #ffe0b2, #fff59d, #ffccbc);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 25px;
+      background: linear-gradient(90deg, #ff7043, #ffca28);
+      color: white;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      text-shadow: 2px 2px #8d6e63;
+    }
+    header p {
+      font-size: 1.2em;
+      margin-top: 8px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+    section {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+    section:hover {
+      transform: scale(1.01);
+    }
+    h2 {
+      color: #e64a19;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    button, select, textarea {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    button {
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff7043, #ef5350);
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      background: linear-gradient(90deg, #e53935, #d32f2f);
+    }
+    .orders li {
+      background: #fff3e0;
+      padding: 12px;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      font-family: monospace;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .toppings label {
+      display: inline-block;
+      margin: 6px;
+      padding: 10px;
+      border-radius: 15px;
+      border: 1px solid #ddd;
+      background: #f1f8e9;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toppings label:hover {
+      background: #c8e6c9;
+    }
+    .toppings input { margin-right: 6px; }
+    #preview {
+      background:#e3f2fd;
+      padding:15px;
+      border-radius:12px;
+      font-family:monospace;
+      min-height: 60px;
+      border: 2px dashed #64b5f6;
+    }
+    .note-options {
+      margin-top: 8px;
+      font-size: 0.9em;
+      color: #444;
+      background: #fce4ec;
+      padding: 10px;
+      border-radius: 12px;
+    }
+    .note-options span {
+      display: inline-block;
+      background: #f8bbd0;
+      margin: 4px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .note-options span:hover {
+      background: #f06292;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍕 AuraBite</h1>
+    <p>Where every slice is crafted with love ❤ and delivered with joy 🚚✨</p>
+  </header>
+
+  <div class="container">
+    <!-- Form Section -->
+    <section>
+      <h2>Customize your pizza 🍴</h2>
+
+      <label>Size 🍽</label>
+      <select id="size">
+        <option>Small</option>
+        <option selected>Medium</option>
+        <option>Large</option>
+      </select>
+
+      <label>Crust 🥯</label>
+      <select id="crust">
+        <option>Thin</option>
+        <option>Cheese Burst</option>
+        <option selected>Hand Tossed</option>
+        <option>Whole Wheat</option>
+      </select>
+
+      <label>Toppings 🌟</label>
+      <div class="toppings">
+        <label><input type="checkbox" value="Pepperoni 🍖">Pepperoni 🍖</label>
+        <label><input type="checkbox" value="Olives 🫒">Olives 🫒</label>
+        <label><input type="checkbox" value="Mushroom 🍄">Mushroom 🍄</label>
+        <label><input type="checkbox" value="Onion 🧅">Onion 🧅</label>
+        <label><input type="checkbox" value="Paneer 🧀">Paneer 🧀</label>
+        <label><input type="checkbox" value="Capsicum 🫑">Capsicum 🫑</label>
+        <label><input type="checkbox" value="Corn 🌽">Corn 🌽</label>
+        <label><input type="checkbox" value="Jalapeño 🌶">Jalapeño 🌶</label>
+      </div>
+
+      <label><input type="checkbox" id="extraCheese"> 🧀 Extra Cheese</label>
+      <label><input type="checkbox" id="homeDelivery"> 🚚 Home Delivery</label>
+
+      <label>Delivery Notes 📝</label>
+      <textarea id="notes" placeholder="Choose a note below or type your own..." rows="3"></textarea>
+      <div class="note-options">
+        <strong>Quick Options:</strong><br>
+        <span onclick="addNote('Ring the bell twice')">🔔 Ring the bell twice</span>
+        <span onclick="addNote('Leave at the door')">🚪 Leave at the door</span>
+        <span onclick="addNote('Call on arrival')">📞 Call on arrival</span>
+        <span onclick="addNote('Add chili flakes & oregano')">🌶 Add chili flakes & oregano</span>
+      </div>
+
+      <div style="margin-top:15px;">
+        <button onclick="addOrder()">➕ Add to Orders</button>
+        <button onclick="resetForm()">🔄 Reset</button>
+      </div>
+    </section>
+
+    <!-- Preview Section -->
+    <section>
+      <h2>Live Preview 👀</h2>
+      <div id="preview"></div>
+    </section>
+  </div>
+
+  <!-- Orders Section -->
+  <section style="margin:20px auto; max-width:900px;">
+    <h2 style="color:#6a1b9a;">Your Orders 🛒</h2>
+    <ul id="orders" class="orders"></ul>
+  </section>
+
+  <script>
+    function buildPizza() {
+      const size = document.getElementById('size').value;
+      const crust = document.getElementById('crust').value;
+      const toppings = Array.from(document.querySelectorAll('.toppings input:checked')).map(x=>x.value);
+      const extraCheese = document.getElementById('extraCheese').checked;
+      const homeDelivery = document.getElementById('homeDelivery').checked;
+      const notes = document.getElementById('notes').value;
+
+      return 🍕 Pizza [Size=${size}, Crust=${crust}, Toppings=${toppings.length?toppings.join(', '):'None'}, ExtraCheese=${extraCheese?'🧀 Yes':'No'}, HomeDelivery=${homeDelivery?'🚚 Yes':'No'}${notes?", Notes="+notes:""}];
+    }
+
+    function updatePreview() {
+      document.getElementById('preview').textContent = buildPizza();
+    }
+
+    document.querySelectorAll('select, input, textarea').forEach(el => {
+      el.addEventListener('input', updatePreview);
+    });
+
+    function addOrder() {
+      const li = document.createElement('li');
+      li.textContent = buildPizza();
+      document.getElementById('orders').prepend(li);
+    }
+
+    function resetForm() {
+      document.getElementById('size').value = 'Medium';
+      document.getElementById('crust').value = 'Hand Tossed';
+      document.querySelectorAll('.toppings input').forEach(x => x.checked=false);
+      document.getElementById('extraCheese').checked = false;
+      document.getElementById('homeDelivery').checked = false;
+      document.getElementById('notes').value = '';
+      updatePreview();
+    }
+
+    function addNote(text) {
+      const notesEl = document.getElementById('notes');
+      if (notesEl.value) {
+        notesEl.value += ", " + text;
+      } else {
+        notesEl.value = text;
+      }
+      updatePreview();
+    }
+
+    // initialize preview
+    updatePreview();
+  </script>
+</body>
+</html>
